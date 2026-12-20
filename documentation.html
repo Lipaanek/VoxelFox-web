@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation</title>
+
+    <!-- GitHub-like Markdown styling -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.8.1/github-markdown.min.css">
+
+    <style>
+        :root {
+            --default-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+            --header-font-family: "Montserrat", sans-serif;
+            --default-color: azure;
+        }
+
+        body {
+            background: #0d1117;
+            color: #c9d1d9;
+            padding: 40px;
+        }
+
+        .markdown-body {
+            max-width: 900px;
+            margin: auto;
+            padding: 30px;
+            background: #0d1117;
+        }
+
+        .back-button {
+            font-family: var(--default-font-family);
+            font-size: clamp(0.9rem, 1.2vw, 1.4rem);
+            font-weight: 500;
+            text-decoration: none;
+            color: var(--default-color);
+        }
+    </style>
+</head>
+
+<body>
+    <a href="index.html" class="back-button">← Back to Home</a>
+
+    <article id="content" class="markdown-body">
+        Loading documentation...
+    </article>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
+
+    <script>
+        marked.use({
+                renderer: {
+                    heading({ text, depth }) {
+                        const slug = text
+                            .toLowerCase()
+                            .replace(/[^\w\s-]/g, '')
+                            .trim()
+                            .replace(/\s+/g, '-');
+
+                        return `<h${depth} id="${slug}">${text}</h${depth}>`;
+                    }
+                }
+            });
+
+        fetch('https://raw.githubusercontent.com/Lipaanek/VoxelFox/refs/heads/main/assets/scripts/DOCUMENTATION.md')
+            .then(response => response.text())
+            .then(markdown => {
+                document.getElementById('content').innerHTML =
+                    marked.parse(markdown);
+            });
+    </script>
+
+</body>
+
+</html>

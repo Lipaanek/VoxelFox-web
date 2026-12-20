@@ -1,0 +1,291 @@
+body {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    display: block;
+    overflow-x: hidden;
+    font-family: var(--default-font-family);
+    background-color: var(--default-background);
+}
+
+:root {
+    --transparent-bg: rgba(41, 51, 59, 0.384);
+    --default-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    --header-font-family: "Montserrat", sans-serif;
+    --default-color: azure;
+    --text-shadow: rgba(24, 24, 24, 0.596);
+    --text-dark-color: rgba(16, 23, 32, 1);
+    --default-background: rgb(48, 48, 48);
+
+    --features-bg: #f4f7fa;
+        --features-title-color: #172432;
+    
+        /* Cards */
+        --feature-card-bg: #445f7c;
+        --feature-card-hover-bg: #3289e8;
+        --feature-card-title-color: #ffffff;
+        --feature-card-text-color: #e2efff;
+    
+        --feature-card-radius: 0.8rem;
+        --feature-card-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: 65vh;
+    overflow: hidden;
+}
+
+.background-image {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(var(--transparent-bg)),
+        url(media/voxelfox_footer.png);
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    color: var(--default-color);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    width: 50%;
+    max-width: 900px;
+    height: 100%;
+
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    text-align: left;
+    font-family: var(--default-font-family);
+}
+
+.hero-content h1 {
+    font-size: clamp(2rem, 3vw, 4rem);
+    font-family: var(--header-font-family);
+    font-weight: 800;
+    margin-bottom: 0;
+    text-shadow: 0 0 20px var(--text-shadow);
+}
+
+.hero-content p {
+    font-size: clamp(0.9rem, 1.2vw, 1.4rem);
+    line-height: 1.5;
+    font-weight: 400;
+    margin-top: 5px;
+    text-shadow: 0 0 20px var(--text-shadow);
+}
+
+.top-section {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    background: rgb(255 255 255 / 0.10);
+    --webkit-backdrop-filter: blur(6px) saturate(160%);
+    backdrop-filter: blur(6px) saturate(160%);
+    box-shadow:
+        inset 0 -1px 0 rgb(255 255 255 / 0.15),
+        0 10px 30px rgb(0 0 0 / 0.25);
+
+    width: 100%;
+    z-index: 2;
+    height: 5rem;
+    border: transparent;
+
+    padding: 0 0.5rem;
+    box-sizing: border-box;
+    gap: 1rem;
+    align-items: center;
+    display: flex;
+}
+
+.top-section img {
+    width: 4.5rem;
+    height: auto;
+    object-fit: contain;
+}
+
+.top-section p {
+    font-family: var(--header-font-family);
+    font-weight: 800;
+    font-size: 2rem;
+    color: var(--default-color);
+    text-shadow: 0 0 10px var(--text-shadow);
+}
+
+.hero .download-links {
+    position: relative;
+    z-index: 1;
+    color: var(--default-color);
+
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    margin-top: 1.5rem;
+}
+
+.download-button {
+    display: inline-flex;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.download-button a {
+    text-decoration: none;
+    color: var(--text-dark-color);
+    padding: 0.8rem 1.5rem;
+    background: white;
+    font-weight: 700;
+    transition: background 0.2s ease;
+    border-radius: 0.5rem 0 0 0.5rem;
+}
+
+.download-button .download-version {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 1rem;
+    background-color: #2878d0;
+    color: white;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease;
+}
+
+.download-button .download-version:hover {
+    background-color: #59a9ff;
+}
+
+.hero .download-links a {
+    text-decoration: none;
+    color: var(--text-dark-color);
+    padding: 0.8rem 1.5rem;
+    background: rgb(255, 255, 255);
+    transition: background 0.2s ease;
+    font-weight: 700;
+    box-shadow: 0 0 20px var(--text-shadow);
+}
+
+.documentation {
+    border-radius: 0.5rem;
+}
+
+.hero .download-links a:hover {
+    background: rgb(206, 206, 206);
+    box-shadow: 0 0 20px var(--text-shadow);
+}
+
+.features {
+    width: 100%;
+    padding: 4rem 8%;
+    box-sizing: border-box;
+    background: var(--features-bg);
+}
+
+.features h1 {
+    text-align: center;
+    font-family: var(--header-font-family);
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: 800;
+    color: var(--features-title-color);
+    margin: 0 0 3rem 0;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    background: var(--feature-card-bg);
+    border-radius: var(--feature-card-radius);
+    box-shadow: var(--feature-card-shadow);
+
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    background: var(--feature-card-hover-bg);
+}
+
+.feature-card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+}
+
+.feature-content {
+    padding: 1.5rem;
+    flex: 1;
+}
+
+.feature-content h2 {
+    color: var(--feature-card-title-color);
+    font-family: var(--header-font-family);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0 0 0.7rem 0;
+}
+
+.feature-content p {
+    color: var(--feature-card-text-color);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Tablet */
+@media screen and (max-width: 1000px) {
+    .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+@media screen and (max-width: 600px) {
+    .features {
+        padding: 3rem 6%;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .hero-content {
+        width: 85%;
+        align-items: center;
+        text-align: center;
+    }
+
+    .hero .download-links {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
